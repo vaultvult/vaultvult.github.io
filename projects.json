@@ -1,0 +1,77 @@
+{
+  "updated_at": "2026-12-27T20:13:36Z",
+  "profile": {
+    "name": "Coins N Coinsequences",
+    "login": "vaultvult",
+    "bio": "Web3 Security Researcher & Smart Contract Auditor | RWA • DePIN • Solidity | github.com/vaultvult",
+    "location": "Ibadan, Nigeria",
+    "blog": "",
+    "avatar_url": "https://avatars.githubusercontent.com/u/326996149?v=4"
+  },
+  "repos": [
+    {
+      "name": "web3-security-research",
+      "description": "A curated portfolio of Web3 security research, featuring Rust/Solana Proof-of-Concept (PoC) exploits for discovered vulnerabilities.",
+      "language": "TypeScript",
+      "url": "https://github.com/vaultvult/web3-security-research",
+      "stars": 0,
+      "updated": "2026-12-27T19:45:47Z"
+    },
+    {
+      "name": "web3-security-portfolio",
+      "description": "",
+      "language": "Solidity",
+      "url": "https://github.com/vaultvult/web3-security-portfolio",
+      "stars": 0,
+      "updated": "2026-10-23T19:06:57Z"
+    },
+    {
+      "name": "pulsepilot-adaptive",
+      "description": "",
+      "language": "JavaScript",
+      "url": "https://github.com/vaultvult/pulsepilot-adaptive",
+      "stars": 0,
+      "updated": "2026-12-25T22:20:19Z"
+    },
+    {
+      "name": "go-merkle-service",
+      "description": "Concurrent Merkle tree service in Go — bounded worker pool, HTTP API, graceful shutdown, race-tested CI",
+      "language": "Go",
+      "url": "https://github.com/vaultvult/go-merkle-service",
+      "stars": 0,
+      "updated": "2026-12-20T21:22:04Z"
+    },
+    {
+      "name": "defi-recon",
+      "description": "",
+      "language": "Solidity",
+      "url": "https://github.com/vaultvult/defi-recon",
+      "stars": 0,
+      "updated": "2026-11-23T17:53:40Z"
+    },
+    {
+      "name": "shs-depin-mvp",
+      "description": "DePIN Solar Home System MVP for W3Node Hackathon",
+      "language": "Solidity",
+      "url": "https://github.com/vaultvult/shs-depin-mvp",
+      "stars": 0,
+      "updated": "2026-11-16T12:31:49Z"
+    },
+    {
+      "name": "dreamdex-testnet-proof",
+      "description": "",
+      "language": "TypeScript",
+      "url": "https://github.com/vaultvult/dreamdex-testnet-proof",
+      "stars": 0,
+      "updated": "2026-10-30T14:55:56Z"
+    },
+    {
+      "name": "sentinel-ai-hsk",
+      "description": "Security-First Trading Agent",
+      "language": "Python",
+      "url": "https://github.com/vaultvult/sentinel-ai-hsk",
+      "stars": 0,
+      "updated": "2026-10-26T10:45:51Z"
+    }
+  ]
+}
