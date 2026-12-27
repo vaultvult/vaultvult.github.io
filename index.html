@@ -13,30 +13,44 @@
   <meta property="og:url" content="https://vaultvult.github.io/">
   <meta property="og:type" content="profile">
 
-  <script type="application/ld+json">
+    <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "ProfilePage",
-    "mainEntity": {
-      "@type": "Person",
-      "name": "Coins N Coinsequences",
-      "alternateName": ["vaultvult", "Emmanuel Williams", "tradarsoy", "ttradarsoy"],
-      "url": "https://vaultvult.github.io/",
-      "jobTitle": "Web3 Security Researcher & Smart Contract Auditor",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Ibadan",
-        "addressCountry": "NG"
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://vaultvult.github.io/#website",
+        "url": "https://vaultvult.github.io/",
+        "name": "Coins N Coinsequences",
+        "alternateName": ["vaultvult", "Emmanuel Williams"]
       },
-      "sameAs": [
-        "https://github.com/vaultvult",
-        "https://dev.to/tradarsoy",
-        "https://x.com/tradarsoy",
-        "https://www.tiktok.com/@tradarsoy",
-        "https://www.instagram.com/tradarsoy",
-        "https://www.facebook.com/tradarsoy"
-      ]
-    }
+      {
+        "@type": "ProfilePage",
+        "@id": "https://vaultvult.github.io/#profilepage",
+        "url": "https://vaultvult.github.io/",
+        "mainEntity": {
+          "@type": "Person",
+          "@id": "https://vaultvult.github.io/#person",
+          "name": "Coins N Coinsequences",
+          "alternateName": ["vaultvult", "Emmanuel Williams", "tradarsoy", "ttradarsoy"],
+          "url": "https://vaultvult.github.io/",
+          "jobTitle": "Web3 Security Researcher & Smart Contract Auditor",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Ibadan",
+            "addressCountry": "NG"
+          },
+          "sameAs": [
+            "https://github.com/vaultvult",
+            "https://dev.to/tradarsoy",
+            "https://x.com/tradarsoy",
+            "https://www.tiktok.com/@tradarsoy",
+            "https://www.instagram.com/tradarsoy",
+            "https://www.facebook.com/tradarsoy"
+          ]
+        }
+      }
+    ]
   }
   </script>
 
