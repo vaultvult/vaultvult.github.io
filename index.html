@@ -1,11 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Coins N Coinsequences (vaultvult) | Web3 Security Researcher & Smart Contract Auditor</title>
-  <meta name="description" content="Coins N Coinsequences (vaultvult) — Emmanuel Williams, Web3 security researcher and smart contract auditor based in Nigeria. RWA tokenization, DePIN, Solidity auditing.">
+  <meta name="description" content="Coins N Coinsequences (vaultvult) — Emmanuel Williams, Web3 Developer, Smart Contract Security Researcher & Auditor based in Nigeria. RWA tokenization, DePIN, Solidity, Rust, Cairo, Move.">
   <link rel="canonical" href="https://vaultvult.github.io/">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:title" content="Coins N Coinsequences (vaultvult) | Web3 Security Researcher">
+  <meta property="og:description" content="Web3 Developer & Smart Contract Security Researcher — RWA tokenization, DePIN architectures, EVM & multi-chain auditing.">
+  <meta property="og:url" content="https://vaultvult.github.io/">
+  <meta property="og:type" content="profile">
+
+  <!-- Structured Data: Entity Hub -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -31,26 +39,440 @@
     }
   }
   </script>
+
+  <style>
+    :root {
+      --bg: #080b10;
+      --surface: #0f141d;
+      --surface-2: #151c28;
+      --border: #1f2a3c;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --green: #34d399;
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(at 15% 15%, rgba(56, 189, 248, 0.08) 0px, transparent 45%),
+        radial-gradient(at 85% 85%, rgba(129, 140, 248, 0.08) 0px, transparent 45%),
+        linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 2.5rem 1.25rem;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    /* HERO */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.75rem;
+      align-items: center;
+      padding: 2rem;
+      background: linear-gradient(145deg, rgba(21, 28, 40, 0.9), rgba(15, 20, 29, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), var(--accent-2), transparent);
+    }
+
+    .avatar-wrap {
+      position: relative;
+      width: 118px;
+      height: 118px;
+      flex-shrink: 0;
+    }
+
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 25px rgba(56, 189, 248, 0.35);
+      background: #111;
+    }
+
+    .status-dot {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      width: 16px;
+      height: 16px;
+      background: var(--green);
+      border: 3px solid var(--surface);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--green);
+    }
+
+    .hero-info {
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .badge {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--accent);
+      letter-spacing: 0.03em;
+    }
+
+    .badge.indigo {
+      border-color: rgba(129, 140, 248, 0.4);
+      background: rgba(129, 140, 248, 0.12);
+      color: #a5b4fc;
+    }
+
+    h1 {
+      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 0.45rem;
+    }
+
+    h1 span {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 1rem;
+    }
+
+    .subtitle strong { color: var(--text); }
+
+    .location {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-family: var(--mono);
+    }
+
+    /* SECTIONS */
+    .section-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin: 2.2rem 0 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .section-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* SUMMARY CARD */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .summary-text {
+      color: #c9d1d9;
+      font-size: 0.96rem;
+    }
+
+    .summary-text strong { color: var(--text); }
+
+    /* PROJECTS GRID */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1rem;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.3rem;
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.22s ease;
+      position: relative;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 12px 30px rgba(56, 189, 248, 0.12);
+    }
+
+    .project-tag {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--green);
+      margin-bottom: 0.45rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .project-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    .project-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .project-link {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    /* PROFILES / SOCIALS */
+    .profiles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .profile-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+    }
+
+    .profile-link:hover {
+      border-color: var(--accent);
+      background: var(--surface-2);
+      color: var(--accent);
+    }
+
+    .profile-handle {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* SKILLS */
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .skill-pill {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      padding: 0.35rem 0.75rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: #c9d1d9;
+    }
+
+    footer {
+      margin-top: 2.8rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-family: var(--mono);
+    }
+
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
 </head>
 <body>
-  <main>
-    <h1>Coins N Coinsequences (vaultvult)</h1>
-    <p>I'm <strong>Emmanuel Williams</strong>, aka <strong>Coins N Coinsequences</strong> (GitHub: <strong>vaultvult</strong>, socials: <strong>tradarsoy</strong>) — a Web3 security researcher and smart contract auditor based in Nigeria.</p>
-    <h2>Official Profiles</h2>
-    <ul>
-      <li><a href="https://github.com/vaultvult">GitHub — vaultvult</a></li>
-      <li><a href="https://dev.to/tradarsoy">DEV.to — tradarsoy</a></li>
-      <li><a href="https://x.com/tradarsoy">X — tradarsoy</a></li>
-      <li><a href="https://www.tiktok.com/@tradarsoy">TikTok — tradarsoy</a></li>
-      <li><a href="https://www.instagram.com/tradarsoy">Instagram — tradarsoy</a></li>
-      <li><a href="https://www.facebook.com/tradarsoy">Facebook — tradarsoy</a></li>
-    </ul>
-    <h2>Featured Work</h2>
-    <ul>
-      <li><a href="https://github.com/vaultvult/web3-security-research">Web3 Security Research — PoC exploits & audits</a></li>
-      <li><a href="https://github.com/vaultvult/shs-depin-mvp">SHS DePIN Network — RWA solar tokenization (W3Node finalist)</a></li>
-      <li><a href="https://github.com/vaultvult/go-merkle-service">Go Merkle Service — concurrent Merkle tree API</a></li>
-    </ul>
+  <main class="container">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="avatar-wrap">
+        <!-- Replace with your CNC avatar URL or local avatar.jpg -->
+        <img src="https://github.com/vaultvult.png" alt="Coins N Coinsequences (vaultvult) avatar">
+        <span class="status-dot" title="Open to security audits & collaborations"></span>
+      </div>
+
+      <div class="hero-info">
+        <div class="badge-row">
+          <span class="badge">CNC // vaultvult</span>
+          <span class="badge indigo">Web3 Security Researcher</span>
+          <span class="badge">Smart Contract Auditor</span>
+        </div>
+
+        <h1>Coins N Coinsequences <span>(vaultvult)</span></h1>
+        <p class="subtitle">
+          I'm <strong>Emmanuel Williams</strong>, aka <strong>Coins N Coinsequences</strong> (GitHub: <strong>vaultvult</strong>, socials: <strong>tradarsoy</strong>) — building secure RWA, DePIN, and multi-chain Web3 systems.
+        </p>
+        <span class="location">📍 Nigeria · W3Node Global Hackathon Finalist (Top 4 RWA)</span>
+      </div>
+    </section>
+
+    <!-- SUMMARY -->
+    <h2 class="section-title">Professional Summary</h2>
+    <div class="card">
+      <p class="summary-text">
+        Multi-chain <strong>Web3 Developer & Security Researcher</strong> specializing in <strong>Real-World Asset (RWA) tokenization</strong>, <strong>DePIN architectures</strong>, and <strong>smart contract security</strong>. Experienced in building end-to-end decentralized applications on EVM chains (Base, Ethereum) using Foundry, Next.js, and Wagmi. Proven track record of implementing secure financial vaults, integrating Account Abstraction (Privy), and securing smart contracts against reentrancy attacks.
+      </p>
+    </div>
+
+    <!-- FEATURED WORK -->
+    <h2 class="section-title">Featured Work & Security Research</h2>
+    <div class="grid">
+      <a class="project-card" href="https://github.com/vaultvult/shs-depin-mvp" target="_blank" rel="noopener">
+        <div>
+          <div class="project-tag">DePIN · RWA · Foundry</div>
+          <h3>⚡ SHS DePIN Network</h3>
+          <p>Tokenizing physical solar panels in Africa into fractional RWAs with automated 90/10 yield splits, ERC-721 asset tracking, and Privy onboarding. W3Node Hackathon Finalist.</p>
+        </div>
+        <span class="project-link">View GitHub Repo →</span>
+      </a>
+
+      <a class="project-card" href="https://github.com/vaultvult/web3-security-research" target="_blank" rel="noopener">
+        <div>
+          <div class="project-tag">Audits · PoCs · Multi-Chain</div>
+          <h3>🛡️ Web3 Security Research</h3>
+          <p>Curated PoC exploits and audits across Solana Rust, EVM, Move (Aptos/Sui), Cairo (StarkNet), and Vyper — including reentrancy, rounding, and access control findings.</p>
+        </div>
+        <span class="project-link">View GitHub Repo →</span>
+      </a>
+
+      <a class="project-card" href="https://github.com/vaultvult/go-merkle-service" target="_blank" rel="noopener">
+        <div>
+          <div class="project-tag">Go · Infra · Merkle</div>
+          <h3>🌿 Go Merkle Service</h3>
+          <p>Concurrent Merkle tree service in Go — bounded worker pool, HTTP API, graceful shutdown, and race-tested CI pipeline.</p>
+        </div>
+        <span class="project-link">View GitHub Repo →</span>
+      </a>
+
+      <a class="project-card" href="https://github.com/vaultvult/tenor-labs-solidity" target="_blank" rel="noopener">
+        <div>
+          <div class="project-tag">Solidity · Morpho · Exploit PoC</div>
+          <h3>🔍 Tenor Labs / Morpho PoC</h3>
+          <p>Foundry PoC demonstrating a rounding exploit in Morpho Midnight and verifying mitigation patterns.</p>
+        </div>
+        <span class="project-link">View GitHub Repo →</span>
+      </a>
+    </div>
+
+    <!-- CORE STACK -->
+    <h2 class="section-title">Core Technical Stack</h2>
+    <div class="skills">
+      <span class="skill-pill">Solidity</span>
+      <span class="skill-pill">Vyper</span>
+      <span class="skill-pill">Rust</span>
+      <span class="skill-pill">Move</span>
+      <span class="skill-pill">Cairo</span>
+      <span class="skill-pill">TypeScript</span>
+      <span class="skill-pill">Python</span>
+      <span class="skill-pill">Go</span>
+      <span class="skill-pill">Foundry</span>
+      <span class="skill-pill">Hardhat</span>
+      <span class="skill-pill">Next.js</span>
+      <span class="skill-pill">Wagmi / Viem</span>
+      <span class="skill-pill">ERC-4626 Vaults</span>
+      <span class="skill-pill">Account Abstraction</span>
+      <span class="skill-pill">Reentrancy (CEI)</span>
+    </div>
+
+    <!-- OFFICIAL PROFILES -->
+    <h2 class="section-title">Official Profiles</h2>
+    <div class="profiles">
+      <a class="profile-link" href="https://github.com/vaultvult" target="_blank" rel="noopener">
+        <span>GitHub</span><span class="profile-handle">vaultvult ↗</span>
+      </a>
+      <a class="profile-link" href="https://dev.to/tradarsoy" target="_blank" rel="noopener">
+        <span>DEV.to</span><span class="profile-handle">tradarsoy ↗</span>
+      </a>
+      <a class="profile-link" href="https://x.com/tradarsoy" target="_blank" rel="noopener">
+        <span>X (Twitter)</span><span class="profile-handle">@tradarsoy ↗</span>
+      </a>
+      <a class="profile-link" href="https://www.tiktok.com/@tradarsoy" target="_blank" rel="noopener">
+        <span>TikTok</span><span class="profile-handle">@tradarsoy ↗</span>
+      </a>
+      <a class="profile-link" href="https://www.instagram.com/tradarsoy" target="_blank" rel="noopener">
+        <span>Instagram</span><span class="profile-handle">tradarsoy ↗</span>
+      </a>
+      <a class="profile-link" href="https://www.facebook.com/tradarsoy" target="_blank" rel="noopener">
+        <span>Facebook</span><span class="profile-handle">tradarsoy ↗</span>
+      </a>
+    </div>
+
+    <footer>
+      <span>Coins N Coinsequences (vaultvult) · Emmanuel Williams</span>
+      <span><a href="https://github.com/vaultvult">github.com/vaultvult</a> · <a href="mailto:vault.vult@proton.me">vault.vult@proton.me</a></span>
+    </footer>
+
   </main>
 </body>
 </html>
