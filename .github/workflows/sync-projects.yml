@@ -1,0 +1,66 @@
+name: Sync GitHub Projects
+
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-projects:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch profile & repos
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -s -H "Authorization: Bearer $GH_TOKEN" \
+            "https://api.github.com/users/vaultvult" > profile.json
+
+          curl -s -H "Authorization: Bearer $GH_TOKEN" \
+            "https://api.github.com/users/vaultvult/repos?per_page=100&sort=updated" > repos.json
+
+          jq '{
+            updated_at: (now | todate),
+            profile: {
+              name: .name,
+              login: .login,
+              bio: .bio,
+              location: .location,
+              blog: .blog,
+              avatar_url: .avatar_url
+            }
+          }' profile.json > /tmp/p.json
+
+          jq --slurpfile p /tmp/p.json '
+            ($p[0]) + {
+              repos: [
+                .[]
+                | select(.name != "vaultvult.github.io" and .name != "vaultvult" and (.fork | not))
+                | {
+                    name: .name,
+                    description: (.description // ""),
+                    language: (.language // ""),
+                    url: .html_url,
+                    stars: .stargazers_count,
+                    updated: .pushed_at
+                  }
+              ][0:8]
+            }
+          ' repos.json > projects.json
+
+          rm -f profile.json repos.json
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add projects.json
+          git diff --cached --quiet || git commit -m "chore: auto-sync profile & projects"
+          git push
