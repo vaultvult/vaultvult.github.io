@@ -1,7 +1,9 @@
-# Emmanuel Williams
-**Web3 Developer & Smart Contract Security Researcher**
+# Coins N Coinsequences (vaultvult)
 
-📍 Nigeria | 🐦 [@tradarsoy](https://twitter.com/tradarsoy) | 💻 [github.com/vaultvult](https://github.com/vaultvult) | ✍️ [dev.to/tradarsoy](https://dev.to/tradarsoy)
+I'm **Emmanuel Williams**, aka **Coins N Coinsequences** — a Web3 Developer & Smart Contract Security Researcher.
+
+🌐 **Entity Hub:** [vaultvult.github.io](https://vaultvult.github.io)  
+📍 Nigeria | 🐦 [@tradarsoy](https://x.com/tradarsoy) | 💻 [github.com/vaultvult](https://github.com/vaultvult) | ✍️ [dev.to/tradarsoy](https://dev.to/tradarsoy)
 
 ---
 
