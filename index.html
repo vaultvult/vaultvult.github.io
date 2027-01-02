@@ -54,6 +54,28 @@
       }
     ]
   }
+  
+    const emailLink = document.querySelector('a[href^="mailto:"]');
+    const toast = document.getElementById('toast');
+    function showToast(msg) {
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+    if (emailLink) {
+      emailLink.addEventListener('click', () => {
+        const addr = 'vault.vult@proton.me';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(addr).then(() => {
+            showToast('Copied: ' + addr);
+          }).catch(() => showToast('Email: ' + addr));
+        } else {
+          showToast('Email: ' + addr);
+        }
+      });
+    }
   </script>
 
   <style>
@@ -242,6 +264,29 @@
       color: #ffffff;
       transform: translateY(-1px);
       box-shadow: 0 0 14px rgba(56, 189, 248, 0.25);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0f141d;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 0.7rem 1rem;
+      border-radius: 10px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.25s ease;
+      pointer-events: none;
+      z-index: 999;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
     }
   </style>
 </head>
@@ -437,5 +482,6 @@
       } catch (e) {}
     })();
   </script>
+  <div id="toast" class="toast"></div>
 </body>
 </html>
