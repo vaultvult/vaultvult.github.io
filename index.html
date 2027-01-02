@@ -386,6 +386,18 @@
       font-size: 0.7rem;
       color: var(--muted);
     }
+
+    .modal-box {
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+    .modal-note {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 0.75rem;
+      font-family: var(--mono);
+      text-align: center;
+    }
   </style>
 </head>
 <body>
@@ -533,7 +545,8 @@
 
   </main>
 
-  <script>
+    <script>
+    // Auto-detect GitHub profile location, bio & latest repos live
     (async function syncLive() {
       try {
         const [profRes, repoRes] = await Promise.all([
@@ -579,19 +592,118 @@
         }
       } catch (e) {}
     })();
+
+    // Toast helper
+    const toast = document.getElementById('toast');
+    function showToast(msg) {
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    // Robust clipboard copy with PC textarea fallback
+    function copyEmail() {
+      const addr = 'vault.vult@proton.me';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(addr)
+          .then(() => showToast('Copied: ' + addr))
+          .catch(() => fallbackCopy(addr));
+      } else {
+        fallbackCopy(addr);
+      }
+    }
+    function fallbackCopy(addr) {
+      const ta = document.createElement('textarea');
+      ta.value = addr;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied: ' + addr);
+      } catch (e) {
+        showToast('Email: ' + addr);
+      }
+      ta.remove();
+    }
+
+    // Email chooser modal logic
+    const emailBtn = document.querySelector('a.cta-btn.light[href^="mailto:"]');
+    const emailModal = document.getElementById('email-modal');
+    const emailClose = document.getElementById('email-modal-close');
+    const copyOpt = document.getElementById('copy-email-opt');
+    const protonOpt = document.getElementById('proton-opt');
+    const systemOpt = document.getElementById('system-mailto-opt');
+    const outlookOpt = document.getElementById('outlook-opt');
+    const yahooOpt = document.getElementById('yahoo-opt');
+
+    function closeModal() {
+      if (emailModal) emailModal.classList.remove('open');
+    }
+
+    if (emailBtn && emailModal) {
+      emailBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        emailModal.classList.add('open');
+      });
+    }
+    if (emailClose) emailClose.addEventListener('click', closeModal);
+    if (emailModal) {
+      emailModal.addEventListener('click', (e) => {
+        if (e.target === emailModal) closeModal();
+      });
+    }
+
+    // Default Mail App option (works with Thunderbird, Outlook, Apple Mail, Evolution, etc.)
+    if (systemOpt) {
+      systemOpt.addEventListener('click', (e) => {
+        e.preventDefault();
+        closeModal(); // close immediately so desktop mail client comes to front
+        copyEmail();  // auto-copy as fallback
+        const subject = encodeURIComponent('Security Audit Inquiry');
+        const body = encodeURIComponent(
+          'Hi Coins N Coinsequences,\n\nI would like to discuss a smart contract audit / pre-audit for:\n\nProtocol / Repo:\nChain:\nTimeline:\n\nThanks,'
+        );
+        const mailtoUrl = `mailto:vault.vult@proton.me?subject=${subject}&body=${body}`;
+
+        // Trigger OS protocol handler cleanly
+        const a = document.createElement('a');
+        a.href = mailtoUrl;
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        window.location.href = mailtoUrl;
+
+        showToast('Opening default mail app… address copied');
+      });
+    }
+
+    if (copyOpt) {
+      copyOpt.addEventListener('click', () => {
+        copyEmail();
+        closeModal();
+      });
+    }
+    if (protonOpt) protonOpt.addEventListener('click', () => { copyEmail(); closeModal(); });
+    if (outlookOpt) outlookOpt.addEventListener('click', () => { copyEmail(); closeModal(); });
+    if (yahooOpt) yahooOpt.addEventListener('click', () => { copyEmail(); closeModal(); });
   </script>
   <div id="toast" class="toast"></div>
 
-  <div id="email-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="email-modal-title">
+    <div id="email-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="email-modal-title">
     <div class="modal-box">
       <div class="modal-header">
         <h3 id="email-modal-title">Compose Email</h3>
         <button class="modal-close" id="email-modal-close" aria-label="Close">&times;</button>
       </div>
-      <p class="modal-sub">vault.vult@proton.me — choose how to open:</p>
+      <p class="modal-sub">vault.vult@proton.me — choose a mail handler:</p>
       <div class="modal-options">
-        <a class="modal-opt" href="mailto:vault.vult@proton.me?subject=Security%20Audit%20Inquiry">
-          <span>System Mail App</span><span class="tag">mailto: / OS prompt</span>
+        <a class="modal-opt" href="#" id="system-mailto-opt">
+          <span>Default Mail App</span><span class="tag">Thunderbird / Outlook / Apple Mail</span>
         </a>
         <a class="modal-opt" href="https://mail.google.com/mail/?view=cm&fs=1&to=vault.vult@proton.me&su=Security%20Audit%20Inquiry" target="_blank" rel="noopener">
           <span>Gmail (Web Compose)</span><span class="tag">↗</span>
@@ -599,12 +711,17 @@
         <a class="modal-opt" href="https://mail.proton.me/" target="_blank" rel="noopener" id="proton-opt">
           <span>Proton Mail (Web)</span><span class="tag">copies address ↗</span>
         </a>
+        <a class="modal-opt" href="https://outlook.live.com/mail/0/deeplink/compose?to=vault.vult%40proton.me&subject=Security%20Audit%20Inquiry" target="_blank" rel="noopener" id="outlook-opt">
+          <span>Outlook Web</span><span class="tag">↗</span>
+        </a>
+        <a class="modal-opt" href="https://compose.mail.yahoo.com/?to=vault.vult%40proton.me&subj=Security%20Audit%20Inquiry" target="_blank" rel="noopener" id="yahoo-opt">
+          <span>Yahoo Mail (Web)</span><span class="tag">↗</span>
+        </a>
         <button class="modal-opt" id="copy-email-opt" type="button">
           <span>Copy Email Address</span><span class="tag">clipboard</span>
         </button>
       </div>
+      <p class="modal-note">Address is also copied automatically as a fallback.</p>
     </div>
-  </div>
-
-</body>
+  </div></body>
 </html>
