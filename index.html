@@ -182,6 +182,50 @@
     }
     footer a { color: var(--accent); text-decoration: none; }
     footer a:hover { text-decoration: underline; }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+      margin-top: 1rem;
+    }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.58rem 1rem;
+      border-radius: 999px;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: all 0.2s ease;
+    }
+    .cta-btn.primary {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #060910;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.5);
+    }
+    .cta-btn.primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 30px rgba(56, 189, 248, 0.8);
+      color: #000;
+    }
+    .cta-btn.secondary {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.6);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.22);
+    }
+    .cta-btn.secondary:hover {
+      background: rgba(56, 189, 248, 0.25);
+      color: #ffffff;
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
   </style>
 </head>
 <body>
