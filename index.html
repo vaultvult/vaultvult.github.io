@@ -55,8 +55,15 @@
     ]
   }
   
-    const emailLink = document.querySelector('a[href^="mailto:"]');
+    
+    // Email chooser modal logic
+    const emailBtn = document.querySelector('a.cta-btn.light[href^="mailto:"]');
+    const emailModal = document.getElementById('email-modal');
+    const emailClose = document.getElementById('email-modal-close');
+    const copyOpt = document.getElementById('copy-email-opt');
+    const protonOpt = document.getElementById('proton-opt');
     const toast = document.getElementById('toast');
+
     function showToast(msg) {
       if (!toast) return;
       toast.textContent = msg;
@@ -64,18 +71,33 @@
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
     }
-    if (emailLink) {
-      emailLink.addEventListener('click', () => {
-        const addr = 'vault.vult@proton.me';
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(addr).then(() => {
-            showToast('Copied: ' + addr);
-          }).catch(() => showToast('Email: ' + addr));
-        } else {
-          showToast('Email: ' + addr);
-        }
+
+    function copyEmail() {
+      const addr = 'vault.vult@proton.me';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(addr).then(() => showToast('Copied: ' + addr)).catch(() => showToast('Email: ' + addr));
+      } else {
+        showToast('Email: ' + addr);
+      }
+    }
+
+    if (emailBtn && emailModal) {
+      emailBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        emailModal.classList.add('open');
       });
     }
+    if (emailClose && emailModal) {
+      emailClose.addEventListener('click', () => emailModal.classList.remove('open'));
+      emailModal.addEventListener('click', (e) => {
+        if (e.target === emailModal) emailModal.classList.remove('open');
+      });
+    }
+    if (copyOpt) copyOpt.addEventListener('click', () => {
+      copyEmail();
+      emailModal.classList.remove('open');
+    });
+    if (protonOpt) protonOpt.addEventListener('click', copyEmail);
   </script>
 
   <style>
@@ -288,6 +310,82 @@
       opacity: 1;
       transform: translateY(0);
     }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 7, 12, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 1rem;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 16px;
+      padding: 1.4rem;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7), 0 0 30px rgba(56, 189, 248, 0.15);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.4rem;
+    }
+    .modal-header h3 {
+      font-size: 1rem;
+      color: var(--text);
+      font-family: var(--mono);
+    }
+    .modal-close {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .modal-close:hover { color: var(--accent); }
+    .modal-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+      font-family: var(--mono);
+    }
+    .modal-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .modal-opt {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 0.95rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      text-decoration: none;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .modal-opt:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+    }
+    .modal-opt span.tag {
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
@@ -483,5 +581,30 @@
     })();
   </script>
   <div id="toast" class="toast"></div>
+
+  <div id="email-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="email-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="email-modal-title">Compose Email</h3>
+        <button class="modal-close" id="email-modal-close" aria-label="Close">&times;</button>
+      </div>
+      <p class="modal-sub">vault.vult@proton.me — choose how to open:</p>
+      <div class="modal-options">
+        <a class="modal-opt" href="mailto:vault.vult@proton.me?subject=Security%20Audit%20Inquiry">
+          <span>System Mail App</span><span class="tag">mailto: / OS prompt</span>
+        </a>
+        <a class="modal-opt" href="https://mail.google.com/mail/?view=cm&fs=1&to=vault.vult@proton.me&su=Security%20Audit%20Inquiry" target="_blank" rel="noopener">
+          <span>Gmail (Web Compose)</span><span class="tag">↗</span>
+        </a>
+        <a class="modal-opt" href="https://mail.proton.me/" target="_blank" rel="noopener" id="proton-opt">
+          <span>Proton Mail (Web)</span><span class="tag">copies address ↗</span>
+        </a>
+        <button class="modal-opt" id="copy-email-opt" type="button">
+          <span>Copy Email Address</span><span class="tag">clipboard</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
 </body>
 </html>
